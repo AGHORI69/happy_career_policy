@@ -1,47 +1,22 @@
-# Happy Career public site
+# Happy Career public pages
 
-This folder is ready to publish on **GitHub Pages** and is also the source of the Play Store privacy policy URL.
+This folder contains the static public pages for Happy Career. Publish the contents of `docs/` with GitHub Pages to host the landing page, privacy policy, and account-deletion request instructions.
 
-## What is here
+## Pages
 
-- `index.html` — public landing page for Happy Career
-- `privacy-policy.html` — privacy policy page, generated from `../PRIVACY_POLICY.md`
+- `index.html` — public landing page
+- `privacy-policy.html` — privacy policy
+- `account-deletion.html` — instructions for requesting account deletion
 
-## Publish the privacy policy (quickest option)
+## GitHub Pages deployment
 
-1. Create a GitHub repository (public or private — Pages works on public repos for free; private repos need a paid plan).
-2. Push this project, keeping `docs/` at the repository root.
-3. In the repo, go to **Settings → Pages → Build and deployment → Source: Deploy from a branch**.
-4. Choose branch `main` and folder `/docs`, then **Save** [1](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-5. Wait up to 10 minutes, then open `https://<your-username>.github.io/<repo-name>/`.
-6. Use `https://<your-username>.github.io/<repo-name>/privacy-policy.html` as the **Privacy policy URL** in Google Play Console.
+The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`. It deploys these static pages when changes are pushed to `main` or manually dispatched. In the repository settings, ensure **Pages → Build and deployment → Source** is set to **GitHub Actions**. The public site URL is `https://aghori69.github.io/happy_career_policy/` once the workflow succeeds.
 
-## Publish the Flutter web app too
+The privacy policy and account-deletion pages are intended for public access without login. Confirm the deployed pages and links before entering their URLs in Google Play Console.
 
-GitHub Pages only serves static files, and a Flutter **web** build is static, so it works. Use the included workflow `.github/workflows/deploy-web.yml`:
+## Before relying on these pages
 
-1. Copy `.github/workflows/deploy-web.yml` into your repo at the same path.
-2. Replace `<repo-name>` in the `--base-href` flag with your repository name.
-3. In **Settings → Pages**, set Source to **GitHub Actions**.
-4. Push to `main`; the workflow builds `flutter build web --release` and deploys it [1](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-
-The web app will be at `https://<your-username>.github.io/<repo-name>/`.
-
-## Security rules before making the repo public
-
-Safe to publish (they are client-side by design):
-
-- `lib/firebase_options.dart` — Firebase web API keys are meant to be public; access is controlled by Security Rules and App Check if enabled.
-- `firestore.rules`, `storage.rules`, the Flutter source, and this `docs/` folder.
-
-**Never publish:**
-
-- Service-account keys or `GOOGLE_APPLICATION_CREDENTIALS` files (keep them out of the repo; `.gitignore` already excludes `service-account*.json`)
-- `.env` files, FCM server keys, or any private keys
-- Emulator auth tokens or real user data exports
-
-If a secret was ever committed, rotate it immediately in the Google Cloud/Firebase console and remove it from git history.
-
-## Limits to know
-
-GitHub Pages limits: published site ≤ 1 GB, soft bandwidth limit 100 GB/month, soft limit 10 builds/hour, 10-minute build timeout [2](https://figment.so/blog/github-pages). A Flutter web release build is typically a few MB, so this is fine.
+- Keep the contact address in the legal pages current and monitored: `pandeyenterprises420@gmail.com`.
+- The account-deletion page directs users to email; it does not automatically delete accounts. Respond to requests, verify account ownership, and complete or explain deletion/retention as applicable.
+- Verify every statement in the privacy policy against the app's actual data collection, Firebase configuration, and retention practices before treating it as a legal compliance document.
+- This repository contains only the public pages, not the Flutter app, Firebase rules, or a backend deletion implementation.

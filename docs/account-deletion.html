@@ -3,29 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Request deletion of your Happy Career account and personal data.">
   <title>Account Deletion — Happy Career</title>
   <style>
-    :root { --primary: #3157D5; --secondary: #142B59; --muted: #77819A; --background: #F5F7FC; --danger: #D64545; }
+    :root { --primary: #3157D5; --secondary: #142B59; --muted: #77819A; --background: #F5F7FC; }
     * { box-sizing: border-box; }
-    body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--background); color: #202B45; margin: 0; }
+    body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--background); color: #202B45; margin: 0; line-height: 1.6; }
     header { background: var(--primary); color: #fff; text-align: center; padding: 56px 24px; }
     header h1 { margin: 0 0 10px; font-size: 2rem; }
     header p { margin: 0; opacity: .9; }
     main { max-width: 780px; margin: 0 auto; padding: 36px 24px 64px; }
     .card { background: #fff; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,.04); }
     .card h2 { color: var(--secondary); margin-top: 0; }
-    label { display: block; font-weight: 600; margin: 14px 0 6px; }
-    input, textarea, select {
-      width: 100%; padding: 12px; border: 1px solid #C9D0E4; border-radius: 10px; font-size: 1rem; font-family: inherit;
-    }
-    textarea { min-height: 110px; resize: vertical; }
-    button {
-      margin-top: 18px; background: var(--danger); color: #fff; border: 0; border-radius: 10px;
-      padding: 14px 22px; font-size: 1rem; font-weight: 600; cursor: pointer;
-    }
-    button:hover { filter: brightness(1.08); }
-    .note { background: #FFF4F4; border-left: 4px solid var(--danger); padding: 12px 16px; border-radius: 8px; font-size: .95rem; }
-    #status { margin-top: 16px; font-weight: 600; display: none; }
+    .button { display: inline-block; margin-top: 8px; background: var(--primary); color: #fff; border-radius: 10px; padding: 12px 18px; font-weight: 600; text-decoration: none; }
+    .button:hover, .button:focus { filter: brightness(1.08); text-decoration: underline; }
+    .note { background: #EFF3FF; border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 8px; }
     a { color: var(--primary); }
     footer { text-align: center; color: var(--muted); padding: 24px; font-size: .9rem; }
   </style>
@@ -33,79 +25,25 @@
 <body>
   <header>
     <h1>Delete your Happy Career account</h1>
-    <p>Submit this form to request permanent deletion of your account and associated data.</p>
+    <p>Contact us to request deletion of your account and associated personal data.</p>
   </header>
   <main>
-    <div class="card">
-      <h2>What happens when you delete your account</h2>
-      <ul>
-        <li>Your Firebase Authentication account is deleted, so you can no longer sign in.</li>
-        <li>Your user profile (name, email, phone, location, career objective, skills, education, experience) is deleted.</li>
-        <li>Your uploaded resume PDF and company logo are deleted from Firebase Storage.</li>
-        <li>Your saved jobs, notifications, and resume-access records are deleted.</li>
-        <li>Job postings and applications are handled according to platform policy: applications you sent remain visible to the recruiter as historical recruitment records, but your personal profile data is removed from them.</li>
-        <li>Deletion is processed within <strong>30 days</strong> of your request. Some data may be retained longer only where required by law, fraud prevention, or security.</li>
-      </ul>
-      <p class="note"><strong>Important:</strong> use the email address you registered with. We may ask you to verify ownership of the account before deletion.</p>
-    </div>
-
-    <div class="card">
-      <h2>Deletion request form</h2>
-      <!--
-        HOW TO RECEIVE REQUESTS:
-        1) Simplest: point this form's action to a Formspree / FormSubmit / Google Forms URL,
-           e.g. action="https://formspree.io/f/YOUR_FORM_ID" method="POST".
-        2) Or use a mailto fallback link below if no backend is configured.
-        3) Or deploy this page and forward submissions to your support email via your mail provider.
-      -->
-      <form id="deletionForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <label for="email">Email address registered with Happy Career *</label>
-        <input id="email" name="email" type="email" required placeholder="you@example.com">
-
-        <label for="uid">Firebase user ID (optional — find it in the app under Profile)</label>
-        <input id="uid" name="firebase_uid" type="text" placeholder="e.g. abc123XYZ...">
-
-        <label for="reason">Reason for leaving (optional)</label>
-        <select id="reason" name="reason">
-          <option value="">— Select —</option>
-          <option>No longer needed</option>
-          <option>Privacy concerns</option>
-          <option>Found another platform</option>
-          <option>Technical issues</option>
-          <option>Other</option>
-        </select>
-
-        <label for="message">Additional details (optional)</label>
-        <textarea id="message" name="message" placeholder="Anything we should know?"></textarea>
-
-        <input type="hidden" name="_subject" value="Happy Career account deletion request">
-        <button type="submit">Request account deletion</button>
-        <p id="status"></p>
-      </form>
-      <p style="margin-top:18px">No form backend yet? Email us instead:
-        <a href="mailto:support@example.com?subject=Account%20deletion%20request">support@example.com</a>
-        — include your registered email address.</p>
-    </div>
-
-    <div class="card">
+    <section class="card">
+      <h2>How to request deletion</h2>
+      <p>Email <a href="mailto:pandeyenterprises420@gmail.com?subject=Happy%20Career%20account%20deletion%20request">pandeyenterprises420@gmail.com</a> from the email address registered to your account. Include “Account deletion request” in the subject. You may include your Firebase user ID if you know it, but do not send your password or authentication codes.</p>
+      <a class="button" href="mailto:pandeyenterprises420@gmail.com?subject=Happy%20Career%20account%20deletion%20request&amp;body=Please%20delete%20my%20Happy%20Career%20account.%0ARegistered%20email%3A%20">Email a deletion request</a>
+      <p class="note">We may ask you to verify account ownership before acting on a request. We will confirm the request and any applicable completion timeframe by email. Do not consider the account deleted until we confirm completion.</p>
+    </section>
+    <section class="card">
+      <h2>What deletion covers</h2>
+      <p>We will review the account and associated personal data for deletion or anonymization, including profile information and uploaded files where applicable. Some records may need to be retained for legal, security, fraud-prevention, or legitimate recruitment-record purposes. We will explain any applicable retention when responding to your request.</p>
+      <p>This public request page is a contact channel; it does not itself delete an account or submit data to an automated service.</p>
+    </section>
+    <section class="card">
       <h2>Related</h2>
       <p><a href="privacy-policy.html">Privacy Policy</a> · <a href="index.html">Happy Career home</a></p>
-    </div>
+    </section>
   </main>
   <footer>© 2026 Pandey Enterprises · Happy Career</footer>
-
-  <script>
-    // If the form backend is not configured yet, intercept and show guidance.
-    const form = document.getElementById('deletionForm');
-    const status = document.getElementById('status');
-    form.addEventListener('submit', function (event) {
-      if (form.action.includes('YOUR_FORM_ID')) {
-        event.preventDefault();
-        status.style.display = 'block';
-        status.style.color = '#D64545';
-        status.textContent = 'Online form is not configured yet. Please email support@example.com with your registered email address instead.';
-      }
-    });
-  </script>
 </body>
 </html>
